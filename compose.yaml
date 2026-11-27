@@ -23,7 +23,7 @@ services:
     image: ghcr.io/webzaytsev/gbrain:${IMAGE_TAG:-latest}
     container_name: gbrain-init
     environment:
-      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain}
+      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain?sslmode=disable}
       GBRAIN_SKIP_STARTUP_HOOKS: "1"
       OPENAI_API_KEY: ${GBRAIN_OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${GBRAIN_OPENAI_BASE_URL:-}
@@ -52,7 +52,7 @@ services:
     image: ghcr.io/webzaytsev/gbrain:${IMAGE_TAG:-latest}
     container_name: gbrain
     environment:
-      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain}
+      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain?sslmode=disable}
       GBRAIN_SKIP_STARTUP_HOOKS: "1"
       OPENAI_API_KEY: ${GBRAIN_OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${GBRAIN_OPENAI_BASE_URL:-}
@@ -101,7 +101,7 @@ services:
     image: ghcr.io/webzaytsev/gbrain:${IMAGE_TAG:-latest}
     container_name: gbrain-worker
     environment:
-      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain}
+      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain?sslmode=disable}
       GBRAIN_SKIP_STARTUP_HOOKS: "1"
       OPENAI_API_KEY: ${GBRAIN_OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${GBRAIN_OPENAI_BASE_URL:-}
@@ -130,7 +130,7 @@ services:
     image: ghcr.io/webzaytsev/gbrain:${IMAGE_TAG:-latest}
     container_name: gbrain-autopilot
     environment:
-      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain}
+      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain?sslmode=disable}
       GBRAIN_SKIP_STARTUP_HOOKS: "1"
       OPENAI_API_KEY: ${GBRAIN_OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${GBRAIN_OPENAI_BASE_URL:-}
@@ -158,7 +158,7 @@ services:
     image: ghcr.io/webzaytsev/gbrain:${IMAGE_TAG:-latest}
     container_name: gbrain-federation
     environment:
-      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain}
+      DATABASE_URL: ${GBRAIN_DATABASE_URL:-postgresql://gbrain:change-me-long-random-password@gbrain-db:5432/gbrain?sslmode=disable}
       GBRAIN_SKIP_STARTUP_HOOKS: "1"
       OPENAI_API_KEY: ${GBRAIN_OPENAI_API_KEY:-}
       OPENAI_BASE_URL: ${GBRAIN_OPENAI_BASE_URL:-}

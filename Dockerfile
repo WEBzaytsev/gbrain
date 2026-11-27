@@ -1,10 +1,11 @@
 # syntax=docker/dockerfile:1
 
-FROM oven/bun:1.4.3 AS bun
+FROM oven/bun:1.4.4 AS bun
 
 FROM node:22-bookworm AS gbrain-build
 
-ARG GBRAIN_REF=2d33b41b6281d07fbc57cd4472aceb1058b874ec
+# Upstream stable release v0.60.777.0.
+ARG GBRAIN_REF=d8eb35769120cf0b60704478aaef96a412ee0009
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 

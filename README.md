@@ -158,7 +158,7 @@ chown -R 10001:10001 brain data
 | `GBRAIN_POSTGRES_USER` | Postgres user |
 | `GBRAIN_POSTGRES_PASSWORD` | Postgres password |
 | `GBRAIN_POSTGRES_DB` | Postgres database |
-| `GBRAIN_DATABASE_URL` | DSN для GBrain-сервисов |
+| `GBRAIN_DATABASE_URL` | DSN для GBrain-сервисов. `sslmode=disable` в примере относится только к встроенному `gbrain-db` в сети Compose без опубликованного порта. Для внешней БД оставьте TLS включённым. |
 
 ### Models/providers
 
@@ -296,7 +296,6 @@ curl -I http://127.0.0.1:${GBRAIN_PORT:-3131}/admin/login
 
 ```bash
 docker build \
-  --build-arg GBRAIN_REF=2d33b41b6281d07fbc57cd4472aceb1058b874ec \
   --build-arg GIT_COMMIT_SHA="$(git rev-parse HEAD)" \
   -t ghcr.io/webzaytsev/gbrain:latest \
   .
@@ -304,7 +303,7 @@ docker build \
 
 Dockerfile:
 
-- ставит `gbrain` через Bun из `github:garrytan/gbrain`;
+- ставит `gbrain` через Bun из `github:garrytan/gbrain` по `GBRAIN_REF`, закреплённому в Dockerfile для локальных сборок и CI;
 - копирует tracked `skills/` в `/usr/local/share/gbrain/skills`;
 - задаёт `GBRAIN_SKILLS_DIR=/usr/local/share/gbrain/skills`, чтобы MCP `list_skills` / `get_skill` работали из `ghcr.io/webzaytsev/gbrain` без ручной настройки;
 - использует встроенный admin UI upstream и сохраняет локальный SPA fallback для `GET /admin/login`;
